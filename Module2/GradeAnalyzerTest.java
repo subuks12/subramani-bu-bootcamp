@@ -33,6 +33,14 @@ class GradeAnalyzerTest {
     }
 
     @Test
+    void calculateAverageReturnsExactMeanForTenScores() {
+        ArrayList<Integer> scores = new ArrayList<>(List.of(
+                100, 95, 90, 85, 80, 75, 70, 65, 60, 55));
+
+        assertEquals(77.5, GradeAnalyzer.calculateAverage(scores));
+    }
+
+    @Test
     void calculateAverageReturnsZeroForEmptyScores() {
         assertEquals(0.0, GradeAnalyzer.calculateAverage(new ArrayList<>()));
     }
